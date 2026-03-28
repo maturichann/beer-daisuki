@@ -1,2 +1,5 @@
 *.bak
 index.html.bak
+audit_*.png
+generate_pages.py
+*.py
