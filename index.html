@@ -436,37 +436,71 @@
   <section class="events" id="events">
     <div class="container">
       <p class="section-label">BEER FESTIVAL</p>
-      <h2 class="section-title">全国クラフトビールイベント</h2>
-      <p class="section-desc">毎年全国各地で開催される主なクラフトビールイベントをご紹介<br>開催日程・詳細は各イベントの公式サイトをご確認ください</p>
+      <h2 class="section-title">ビアフェス・イベント情報</h2>
+      <p class="section-desc">全国各地で開催されたクラフトビールイベントの記録</p>
       <div class="section-divider"></div>
       <div class="events-tabs">
-        <button class="events-tab active" onclick="switchRegion('all',this)">すべて</button>
-        <button class="events-tab" onclick="switchRegion('kanto',this)">関東</button>
-        <button class="events-tab" onclick="switchRegion('kansai',this)">関西</button>
-        <button class="events-tab" onclick="switchRegion('other',this)">その他</button>
+        <button class="events-tab active" onclick="switchYear('2020',this)">2020</button>
+        <button class="events-tab" onclick="switchYear('2019',this)">2019</button>
+        <button class="events-tab" onclick="switchYear('2018',this)">2018</button>
+        <button class="events-tab" onclick="switchYear('2017',this)">2017</button>
+        <button class="events-tab" onclick="switchYear('2016',this)">2016</button>
+        <button class="events-tab" onclick="switchYear('2015',this)">2015</button>
       </div>
 
-      <div class="events-list year-section active" data-year="all">
-        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">春</div><div class="day">5-6月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>ビアフェス東京</h5><p>恵比寿ガーデンプレイス ザ・ガーデンホール</p></div></div>
-        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">春</div><div class="day">4-5月</div></div><div class="event-info"><span class="event-badge">埼玉</span><h5>けやきひろば春のビール祭り</h5><p>さいたま新都心 けやきひろば</p></div></div>
-        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>CRAFT BEER LIVE</h5><p>大阪・難波 港町リバープレイス</p></div></div>
-        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">春</div><div class="day">4月</div></div><div class="event-info"><span class="event-badge">京都</span><h5>地ビール祭京都</h5><p>京都三条 みやこめっせ周辺</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">新潟</span><h5>新潟クラフトビールの陣</h5><p>新潟市 万代シテイ周辺</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">鳥取</span><h5>地ビールフェス大山</h5><p>桝水高原</p></div></div>
-        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">夏</div><div class="day">6-7月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>ビアフェス大阪</h5><p>マイドームおおさか</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">6-7月</div></div><div class="event-info"><span class="event-badge">名古屋</span><h5>ビアフェス名古屋</h5><p>名古屋国際会議場</p></div></div>
-        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">神奈川</span><h5>ビアフェス横浜</h5><p>横浜港大さん橋ホール</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">秋田</span><h5>クラフトビアフェスティバル in AKITA</h5><p>秋田駅前 アゴラ広場</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">愛媛</span><h5>松山BEERフェスタ</h5><p>城山公園 管理広場</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">7-8月</div></div><div class="event-info"><span class="event-badge">岩手</span><h5>全国地ビールフェスティバル in 一関</h5><p>一関文化センター前広場</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">6月</div></div><div class="event-info"><span class="event-badge">秋田</span><h5>東北地ビールフェスティバル in 秋田</h5><p>エリアなかいち にぎわい広場</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">8月</div></div><div class="event-info"><span class="event-badge">石川</span><h5>クラフトビア金沢</h5><p>金沢市しいのき迎賓館周辺</p></div></div>
-        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>クラフトビアホリデイ</h5><p>JR大阪城公園駅前広場</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">秋</div><div class="day">9-10月</div></div><div class="event-info"><span class="event-badge">福岡</span><h5>九州ビアフェスティバル</h5><p>福岡・熊本・大分ほか九州各地で開催</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">広島</span><h5>おのみちBEERフェスタ</h5><p>尾道本通商店街周辺</p></div></div>
-        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">秋</div><div class="day">9-10月</div></div><div class="event-info"><span class="event-badge">栃木</span><h5>栃木クラフトビアフェスタ</h5><p>宇都宮オリオンスクエア</p></div></div>
-        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">冬</div><div class="day">2-3月</div></div><div class="event-info"><span class="event-badge">長野</span><h5>SNOW MONKEY BEER LIVE</h5><p>志賀高原総合会館98ホール</p></div></div>
-        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">冬</div><div class="day">1月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>大江戸ビール祭り</h5><p>品川・その他都内各所</p></div></div>
+      <div class="events-list year-section active" data-year="2020">
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">11月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>ミニビールフェス 収穫祭</h5><p>東京都内</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>クラフトビアホリデイ 2020</h5><p>大阪城公園駅前広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">冬</div><div class="day">2月</div></div><div class="event-info"><span class="event-badge">長野</span><h5>SNOW MONKEY BEER LIVE 2020</h5><p>志賀高原総合会館98ホール</p></div></div>
+      </div>
+
+      <div class="events-list year-section" data-year="2019">
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">11月</div></div><div class="event-info"><span class="event-badge">奈良</span><h5>奈良クラフトビール祭り 2019</h5><p>奈良公園周辺</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>クラフトビアホリデイ 2019</h5><p>大阪城公園駅前広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">9月</div></div><div class="event-info"><span class="event-badge">熊本</span><h5>九州ビアフェスティバル 2019 熊本</h5><p>熊本市</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">岩手</span><h5>全国地ビールフェスティバル in 一関</h5><p>一関文化センター前広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">神奈川</span><h5>ビアフェス横浜 2019</h5><p>横浜港大さん橋ホール</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>ビアフェス東京 2019</h5><p>恵比寿ガーデンプレイス</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">埼玉</span><h5>けやきひろば春のビール祭り 2019</h5><p>さいたま新都心 けやきひろば</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">4月</div></div><div class="event-info"><span class="event-badge">京都</span><h5>地ビール祭京都 2019</h5><p>京都三条 みやこめっせ</p></div></div>
+      </div>
+
+      <div class="events-list year-section" data-year="2018">
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">広島</span><h5>おのみちBEERフェスタ 2018</h5><p>尾道本通商店街周辺</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">茨城</span><h5>つくばクラフトビアフェスト 2018</h5><p>つくば市</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">8月</div></div><div class="event-info"><span class="event-badge">岡山</span><h5>島呑み in 白石島 ビアフェスタ</h5><p>笠岡市白石島</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">秋田</span><h5>クラフトビアフェスティバル in AKITA 2018</h5><p>秋田駅前 アゴラ広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">岩手</span><h5>全国地ビールフェスティバル in 一関 2018</h5><p>一関文化センター前広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>ビアフェス東京 2018</h5><p>恵比寿ガーデンプレイス</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">4月</div></div><div class="event-info"><span class="event-badge">京都</span><h5>地ビール祭京都 2018</h5><p>京都三条 みやこめっせ</p></div></div>
+      </div>
+
+      <div class="events-list year-section" data-year="2017">
+        <div class="event-item anim"><div class="event-date"><div class="month">冬</div><div class="day">1月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>大江戸ビール祭り 品川の陣</h5><p>品川インターシティ</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">徳島</span><h5>徳島地ビールフェスタ 2017</h5><p>徳島市</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">沖縄</span><h5>沖縄オクトーバーフェスト 2017</h5><p>沖縄県</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">9月</div></div><div class="event-info"><span class="event-badge">秋田</span><h5>秋田オクトーバーフェスト</h5><p>秋田市</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">神奈川</span><h5>横浜金沢クラフトビール＆グルメフェスタ 2017</h5><p>横浜市金沢区</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">岩手</span><h5>全国地ビールフェスティバル in 一関 2017</h5><p>一関文化センター前広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>CRAFT BEER LIVE 2017</h5><p>大阪・難波</p></div></div>
+      </div>
+
+      <div class="events-list year-section" data-year="2016">
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">沖縄</span><h5>沖縄オクトーバーフェスト 2016</h5><p>沖縄県</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">広島</span><h5>おのみちBEERフェスタ 2016</h5><p>尾道本通商店街周辺</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>大阪クラフトビアホリデイ 2016</h5><p>大阪城公園駅前広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">8月</div></div><div class="event-info"><span class="event-badge">青森</span><h5>かだるべクラフトビアフェス 2016 in ひろさき</h5><p>弘前市</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">秋田</span><h5>クラフトビアフェスティバル in AKITA 2016</h5><p>秋田駅前 アゴラ広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">4月</div></div><div class="event-info"><span class="event-badge">愛知</span><h5>Aichi Oktoberfest 手造り地ビール体験</h5><p>愛知県</p></div></div>
+      </div>
+
+      <div class="events-list year-section" data-year="2015">
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">広島</span><h5>おのみちビールフェスタ 2015</h5><p>尾道本通商店街周辺</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>大阪城クラフトビアホリデー 2015</h5><p>大阪城公園駅前広場</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">8月</div></div><div class="event-info"><span class="event-badge">沖縄</span><h5>ハイサイちゃんぷる～ビアフェスティバル 2015</h5><p>沖縄県</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">北海道</span><h5>北見オクトーバーフェスト 2015</h5><p>北見市</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>大江戸ビール祭り 2015</h5><p>品川・都内各所</p></div></div>
+        <div class="event-item anim"><div class="event-date"><div class="month">春</div><div class="day">4月</div></div><div class="event-info"><span class="event-badge">埼玉</span><h5>けやきひろば春のビール祭り 2015</h5><p>さいたま新都心 けやきひろば</p></div></div>
       </div>
     </div>
   </section>
@@ -639,17 +673,17 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.anim').forEach(el => observer.observe(el));
 
-    // Region tab switching
-    function switchRegion(region, btn) {
+    // Year tab switching
+    function switchYear(year, btn) {
       document.querySelectorAll('.events-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
-      const items = document.querySelectorAll('.event-item');
-      items.forEach(item => {
-        if (region === 'all' || item.dataset.region === region) {
-          item.style.display = '';
-        } else {
-          item.style.display = 'none';
-        }
+      document.querySelectorAll('.year-section').forEach(s => {
+        s.classList.toggle('active', s.dataset.year === year);
+      });
+      // Re-trigger animations for newly visible items
+      document.querySelectorAll('.year-section.active .anim').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) el.classList.add('visible');
       });
     }
 
