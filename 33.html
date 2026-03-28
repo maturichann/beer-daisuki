@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>石川の地ビール | 地ビール大好き</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">日本全国のクラフトビール情報をお届けします</div>
+    <div class="header-main">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="地ビール大好き" style="height:50px;"></a>
+      <nav class="nav">
+        <a href="index.html#about">サイトについて</a>
+        <a href="index.html#region">地域別検索</a>
+        <a href="index.html#events">イベント情報</a>
+        <a href="index.html#gallery">ギャラリー</a>
+        <a href="index.html#homebrew">手作りビール</a>
+        <a href="index.html#meister">ビアマイスター</a>
+        <a href="index.html#knowledge">ビールを学ぶ</a>
+      </nav>
+      <button class="hamburger" onclick="document.querySelector('.mobile-nav').style.display=document.querySelector('.mobile-nav').style.display==='flex'?'none':'flex'">☰</button>
+    </div>
+    <div class="mobile-nav">
+      <a href="index.html#about">サイトについて</a><a href="index.html#region">地域別検索</a><a href="index.html#events">イベント情報</a><a href="index.html#homebrew">手作りビール</a>
+    </div>
+  </header>
+  <div class="page-header">
+    <p class="section-label">CRAFT BEER</p>
+    <h1>石川の地ビール</h1>
+    <p>石川のクラフトビール醸造所一覧</p>
+  </div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">トップ</a> ＞ <a href="index.html#region">地域別検索</a> ＞ 石川</div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="brewery-grid">
+        <div class="brewery-card anim">
+          <div class="brewery-card-img-wrap">
+            <img class="brewery-card-img" src="images/33/330.JPG" alt="奥能登ビール日本海倶楽部" onerror="this.parentElement.style.display='none'">
+          </div>
+          <div class="brewery-card-body">
+            <h3>奥能登ビール日本海倶楽部</h3>
+            <p>奥能登日本海倶楽部は、チェコの伝統的な製法で造られる地ビールです。 この醸造所では、美しい日本海の入り江を望む能登内浦の高台にあります。 地ビール工房、レストラン、牧場があり、1年を通じて美しい内浦町九里川尻湾が見渡せます。 特に、1階テラスや2階バルコニーで飲むビールは最高のおいしさと評判。</p>
+            <a href="330.html" class="brewery-link">詳しく見る →</a>
+          </div>
+        </div>
+        <div class="brewery-card anim">
+          <div class="brewery-card-img-wrap">
+            <img class="brewery-card-img" src="images/33/331.jpg" alt="白山わくわくビール（金沢百万石ビール）" onerror="this.parentElement.style.display='none'">
+          </div>
+          <div class="brewery-card-body">
+            <h3>白山わくわくビール（金沢百万石ビール）</h3>
+            <p>手取川流域の豊かな土と水に育まれた農産物。 そこに住む人々の知恵が生んだ特産品ビール。 ブルワリー&ガーデンハウスは、自家製ビールだけでなくランチ、ディナーもあり、お子さんにはソフトクリームがあるのも嬉しいですね。 他、パーティーやイベントも可能。手作りソーセージ教室や各種イベントなど多様性に富んでいる。 川北産いちじくを使った「かわきた味噌どん」を食べながらのビールはお手頃価格でいただけます。</p>
+            <a href="331.html" class="brewery-link">詳しく見る →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3><img src="images/logo.png" alt="地ビール大好き" style="height:40px; filter:invert(1) brightness(2);"></h3><p>日本全国の地ビール（クラフトビール）情報サイト。<br>地域別で地ビールを紹介しています。</p></div>
+        <div><h4>メニュー</h4><ul class="footer-links"><li><a href="index.html">トップ</a></li><li><a href="index.html#region">地域別検索</a></li><li><a href="index.html#events">イベント情報</a></li><li><a href="index.html#gallery">ギャラリー</a></li></ul></div>
+        <div><h4>ビールを学ぶ</h4><ul class="footer-links"><li><a href="type.html">ビールの種類</a></li><li><a href="brew.html">ビールの造り方</a></li><li><a href="toku-beer.html">お得にビール</a></li><li><a href="info.html">ご覧になる前に</a></li></ul></div>
+        <div><h4>地域から探す</h4><ul class="footer-links"><li><a href="00.html">北海道</a></li><li><a href="index.html#region">東北</a></li><li><a href="index.html#region">関東</a></li><li><a href="index.html#region">近畿</a></li><li><a href="index.html#region">九州・沖縄</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">&copy; 2012-2025 クラフトビール / CRAFT BEER All Rights Reserved.</div>
+    </div>
+  </footer>
+  <script>
+    const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);} }); }, {threshold:0.05, rootMargin:'200px'});
+    document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+    window.addEventListener('load', () => { document.querySelectorAll('.anim').forEach(el => { const rect = el.getBoundingClientRect(); if(rect.top < window.innerHeight + 200){ el.classList.add('visible'); } }); });
+  </script>
+</body>
+</html>

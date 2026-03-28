@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地ビール大好き | 日本全国地ビール図鑑（クラフトビール図鑑）</title>
+  <meta name="description" content="日本全国の地ビール（クラフトビール）情報サイト。地域別で地ビールを紹介。苦味、甘味、酸味、香り、色、温度、と楽しさ色々の個性豊かな地ビールは最高です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #faf9f4;
+      --bg-dark: #1f2937;
+      --text: #1a1a1a;
+      --text-secondary: #666;
+      --text-light: #999;
+      --accent: #b8860b;
+      --accent-light: #d4a843;
+      --accent-dark: #8b6508;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --border: #e5e1d8;
+      --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --card-shadow-hover: 0 12px 40px rgba(0,0,0,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'HiraMinProN-W3', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .anim {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .anim.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Header ===== */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      transition: box-shadow 0.3s;
+    }
+    .header-top {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      letter-spacing: 2px;
+    }
+    .header-main {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { font-size: 28px; }
+    .logo-text { font-size: 22px; font-weight: 600; letter-spacing: 3px; }
+    .logo-sub { font-size: 11px; color: var(--text-light); letter-spacing: 2px; font-weight: 300; }
+    .nav { display: flex; gap: 32px; align-items: center; }
+    .nav a {
+      font-size: 14px; font-weight: 400; letter-spacing: 2px;
+      transition: color 0.3s; position: relative;
+    }
+    .nav a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--accent); transition: width 0.3s;
+    }
+    .nav a:hover { color: var(--accent); }
+    .nav a:hover::after { width: 100%; }
+
+    .mobile-nav {
+      display: none; overflow-x: auto; gap: 16px;
+      padding: 12px 24px; border-top: 1px solid var(--border);
+      white-space: nowrap; -webkit-overflow-scrolling: touch;
+    }
+    .mobile-nav a { font-size: 13px; letter-spacing: 1px; color: var(--text-secondary); }
+    .hamburger { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 4px; }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative; height: 600px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('images/hero.jpg') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; color: #fff; padding: 0 24px;
+    }
+    .hero-label {
+      font-size: 13px; letter-spacing: 6px; font-weight: 300;
+      margin-bottom: 24px; animation: fadeIn 1s ease-out 0.2s both;
+      color: var(--accent-light);
+    }
+    .hero h1 {
+      font-size: 48px; font-weight: 600; letter-spacing: 8px;
+      margin-bottom: 16px; animation: fadeInUp 1s ease-out 0.4s both; line-height: 1.3;
+    }
+    .hero p {
+      font-size: 16px; font-weight: 300; letter-spacing: 3px; line-height: 2;
+      animation: fadeInUp 1s ease-out 0.6s both; max-width: 600px; margin: 0 auto 40px;
+    }
+    .hero-cta {
+      display: inline-block; border: 1px solid rgba(255,255,255,0.6);
+      color: #fff; padding: 14px 48px; font-size: 13px; letter-spacing: 4px;
+      font-weight: 400; transition: all 0.3s;
+      animation: fadeInUp 1s ease-out 0.8s both; font-family: inherit;
+    }
+    .hero-cta:hover { background: #fff; color: var(--text); border-color: #fff; }
+
+    /* ===== Section common ===== */
+    section { padding: 80px 0; }
+    .section-label {
+      font-size: 12px; letter-spacing: 6px; color: var(--accent);
+      font-weight: 400; text-align: center; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 32px; font-weight: 600; text-align: center;
+      letter-spacing: 4px; margin-bottom: 16px;
+    }
+    .section-desc {
+      text-align: center; color: var(--text-secondary); font-size: 15px;
+      max-width: 600px; margin: 0 auto 48px; line-height: 2; font-weight: 300;
+    }
+    .section-divider { width: 40px; height: 1px; background: var(--accent); margin: 0 auto 48px; }
+
+    /* ===== About ===== */
+    .about { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-image { border-radius: 4px; overflow: hidden; box-shadow: var(--card-shadow); }
+    .about-image img { width: 100%; height: 400px; object-fit: cover; transition: transform 0.6s ease; }
+    .about-image:hover img { transform: scale(1.05); }
+    .about-text h3 { font-size: 24px; font-weight: 600; letter-spacing: 3px; margin-bottom: 24px; }
+    .about-text p { color: var(--text-secondary); font-size: 15px; line-height: 2.2; font-weight: 300; }
+    .contact-link {
+      display: inline-block; margin-top: 24px; font-size: 13px;
+      letter-spacing: 3px; color: var(--accent); border-bottom: 1px solid var(--accent);
+      padding-bottom: 4px; transition: all 0.3s;
+    }
+    .contact-link:hover { color: var(--accent-dark); border-color: var(--accent-dark); }
+
+    /* ===== Region ===== */
+    .region { background: var(--bg); }
+    .region-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .region-card {
+      background: #fff; border-radius: 8px; padding: 28px 24px;
+      box-shadow: var(--card-shadow); transition: all 0.3s ease; border: 1px solid transparent;
+    }
+    .region-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-4px); border-color: var(--accent-light); }
+    .region-card h4 {
+      font-size: 18px; font-weight: 600; letter-spacing: 2px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); color: var(--accent-dark);
+    }
+    .region-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .region-links a {
+      font-size: 14px; color: var(--text-secondary); padding: 4px 12px;
+      border-radius: 4px; transition: all 0.2s; background: var(--bg);
+    }
+    .region-links a:hover { background: var(--accent); color: #fff; }
+
+    /* ===== Events ===== */
+    .events { background: #fff; border-top: 1px solid var(--border); }
+    .events-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; }
+    .events-tab {
+      padding: 8px 24px; font-size: 13px; letter-spacing: 2px;
+      border: 1px solid var(--border); background: transparent; cursor: pointer;
+      transition: all 0.3s; font-family: inherit; border-radius: 4px;
+    }
+    .events-tab.active, .events-tab:hover {
+      background: var(--text); color: #fff; border-color: var(--text);
+    }
+    .events-list { max-width: 800px; margin: 0 auto; }
+    .event-item {
+      display: flex; gap: 20px; padding: 20px 24px; background: var(--bg);
+      border-radius: 8px; transition: all 0.3s; align-items: flex-start; margin-bottom: 12px;
+    }
+    .event-item:hover { box-shadow: var(--card-shadow); transform: translateX(4px); }
+    .event-date { flex-shrink: 0; text-align: center; min-width: 80px; }
+    .event-date .month { font-size: 11px; letter-spacing: 2px; color: var(--accent); font-weight: 400; }
+    .event-date .day { font-size: 28px; font-weight: 600; line-height: 1.2; }
+    .event-info h5 { font-size: 16px; font-weight: 500; margin-bottom: 6px; letter-spacing: 1px; }
+    .event-info p { font-size: 13px; color: var(--text-secondary); font-weight: 300; }
+    .event-info a { color: var(--accent); transition: color 0.3s; }
+    .event-info a:hover { color: var(--accent-dark); }
+    .event-badge {
+      display: inline-block; background: var(--amber-light); color: var(--accent-dark);
+      font-size: 11px; padding: 2px 10px; border-radius: 3px; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .year-section { display: none; }
+    .year-section.active { display: block; }
+
+    /* ===== Gallery ===== */
+    .gallery { background: var(--bg); border-top: 1px solid var(--border); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gallery-item { border-radius: 8px; overflow: hidden; box-shadow: var(--card-shadow); position: relative; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.6s ease; }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: #fff; padding: 40px 20px 16px; font-size: 13px; letter-spacing: 2px; font-weight: 300;
+    }
+
+    /* ===== Homebrew ===== */
+    .homebrew { background: var(--bg-dark); color: #fff; }
+    .homebrew .section-label { color: var(--accent-light); }
+    .homebrew .section-title { color: #fff; }
+    .homebrew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .homebrew-image { border-radius: 8px; overflow: hidden; }
+    .homebrew-image img { width: 100%; height: 360px; object-fit: cover; }
+    .homebrew-content h3 { font-size: 24px; font-weight: 500; letter-spacing: 3px; margin-bottom: 24px; }
+    .homebrew-content p { font-size: 15px; line-height: 2.2; color: rgba(255,255,255,0.7); font-weight: 300; }
+    .homebrew-links { margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .homebrew-links a {
+      display: inline-block; border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 10px 28px; font-size: 13px; letter-spacing: 2px;
+      transition: all 0.3s; font-family: inherit; border-radius: 4px;
+    }
+    .homebrew-links a:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); }
+
+    /* ===== Beer Meister ===== */
+    .meister { background: #fff; border-top: 1px solid var(--border); }
+    .meister-content {
+      max-width: 700px; margin: 0 auto; text-align: center;
+    }
+    .meister-content p {
+      color: var(--text-secondary); font-size: 15px; line-height: 2.2; font-weight: 300;
+      margin-bottom: 16px;
+    }
+    .meister-content .contact-link { margin-top: 8px; }
+
+    /* ===== Updates ===== */
+    .updates { background: var(--bg); border-top: 1px solid var(--border); }
+    .updates-list { max-width: 700px; margin: 0 auto; }
+    .update-item {
+      display: flex; gap: 20px; padding: 16px 0;
+      border-bottom: 1px solid var(--border); align-items: center; transition: all 0.3s;
+    }
+    .update-item:hover { padding-left: 8px; }
+    .update-badge {
+      flex-shrink: 0; font-size: 11px; letter-spacing: 1px;
+      padding: 3px 12px; border-radius: 3px; font-weight: 400;
+    }
+    .badge-new { background: #fef3c7; color: #92400e; }
+    .badge-update { background: #e0e7ff; color: #3730a3; }
+    .update-item a { font-size: 15px; color: var(--text); transition: color 0.3s; }
+    .update-item a:hover { color: var(--accent); }
+
+    /* ===== Beer Knowledge ===== */
+    .knowledge { background: #fff; border-top: 1px solid var(--border); }
+    .knowledge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .knowledge-card {
+      text-align: center; padding: 32px 24px; background: var(--bg);
+      border-radius: 8px; transition: all 0.3s; border: 1px solid transparent;
+    }
+    .knowledge-card:hover { box-shadow: var(--card-shadow); transform: translateY(-4px); border-color: var(--accent-light); }
+    .knowledge-card .icon { font-size: 36px; margin-bottom: 16px; }
+    .knowledge-card h4 { font-size: 16px; font-weight: 500; letter-spacing: 2px; margin-bottom: 8px; }
+    .knowledge-card p { font-size: 13px; color: var(--text-secondary); font-weight: 300; }
+
+    /* ===== Craft Beer Bar ===== */
+    .bar-info {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff; padding: 48px 0; text-align: center;
+    }
+    .bar-info h3 { font-size: 24px; font-weight: 500; letter-spacing: 3px; margin-bottom: 12px; }
+    .bar-info p { font-size: 15px; font-weight: 300; opacity: 0.9; margin-bottom: 24px; }
+    .bar-info a {
+      display: inline-block; border: 1px solid #fff; color: #fff;
+      padding: 12px 40px; font-size: 13px; letter-spacing: 3px;
+      transition: all 0.3s; font-family: inherit;
+    }
+    .bar-info a:hover { background: #fff; color: var(--accent-dark); }
+
+    /* ===== Footer ===== */
+    .footer { background: var(--bg-dark); color: #fff; padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand h3 { font-size: 20px; font-weight: 600; letter-spacing: 3px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 2; font-weight: 300; }
+    .footer h4 { font-size: 13px; letter-spacing: 4px; font-weight: 300; margin-bottom: 20px; color: rgba(255,255,255,0.6); }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { font-size: 14px; color: rgba(255,255,255,0.5); transition: color 0.3s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px; text-align: center;
+      font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 2px;
+    }
+
+    /* ===== QR ===== */
+    .qr-section { text-align: center; padding: 16px 0 0; }
+    .qr-section img { display: inline-block; width: 80px; height: 80px; margin-bottom: 8px; }
+    .qr-section p { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .region-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .hamburger { display: block; }
+      .mobile-nav { display: flex; }
+      .hero { height: 500px; }
+      .hero h1 { font-size: 28px; letter-spacing: 4px; }
+      .hero p { font-size: 14px; }
+      .hero-label { font-size: 11px; letter-spacing: 4px; }
+      section { padding: 56px 0; }
+      .section-title { font-size: 24px; letter-spacing: 2px; }
+      .about-grid, .homebrew-grid { grid-template-columns: 1fr; gap: 32px; }
+      .region-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item img { height: 220px; }
+      .knowledge-grid { grid-template-columns: 1fr; }
+      .event-item { flex-direction: column; gap: 8px; }
+      .event-date { text-align: left; display: flex; gap: 8px; align-items: baseline; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">日本全国のクラフトビール情報をお届けします</div>
+    <div class="header-main">
+      <a href="#" class="logo">
+        <img src="images/logo.png" alt="地ビール大好き" style="height:50px;">
+      </a>
+      <nav class="nav">
+        <a href="#about">サイトについて</a>
+        <a href="#region">地域別検索</a>
+        <a href="#events">イベント情報</a>
+        <a href="#gallery">ギャラリー</a>
+        <a href="#homebrew">手作りビール</a>
+        <a href="#meister">ビアマイスター</a>
+        <a href="#knowledge">ビールを学ぶ</a>
+      </nav>
+      <button class="hamburger" onclick="document.querySelector('.mobile-nav').style.display = document.querySelector('.mobile-nav').style.display === 'flex' ? 'none' : 'flex'">☰</button>
+    </div>
+    <div class="mobile-nav">
+      <a href="#about">サイトについて</a>
+      <a href="#region">地域別検索</a>
+      <a href="#events">イベント情報</a>
+      <a href="#gallery">ギャラリー</a>
+      <a href="#homebrew">手作りビール</a>
+      <a href="#meister">ビアマイスター</a>
+      <a href="#knowledge">ビールを学ぶ</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label">CRAFT BEER ENCYCLOPEDIA</p>
+      <h1>日本全国<br>地ビール図鑑</h1>
+      <p>苦味、甘味、酸味、香り、色、温度<br>楽しさ色々の個性豊かな地ビールは最高です</p>
+      <a href="#region" class="hero-cta">地域から探す</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image anim">
+          <img src="images/about.jpg" alt="クラフトビール醸造所">
+        </div>
+        <div class="about-text anim">
+          <p class="section-label" style="text-align:left; margin-bottom:12px;">ABOUT</p>
+          <h3>地ビールが大好きな方の<br>ための情報サイトです</h3>
+          <p>地域別で日本全国の地ビール（クラフトビール）を紹介しています。たっぷりとご覧になって下さい。</p>
+          <p style="margin-top:16px;">醸造所様、イベント管理者様からの情報もお待ちしています。</p>
+          <a href="https://joy-earth.com/script/mailform/daisuki8-joho/" class="contact-link" target="_blank">情報を送る（メールフォーム） →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Region Search -->
+  <section class="region" id="region">
+    <div class="container">
+      <p class="section-label">SEARCH BY REGION</p>
+      <h2 class="section-title">地域別検索</h2>
+      <p class="section-desc">日本全国の地ビール醸造所を地域ごとにご紹介</p>
+      <div class="section-divider"></div>
+      <div class="region-grid">
+        <div class="region-card anim"><h4>北海道</h4><div class="region-links"><a href="00.html">北海道</a></div></div>
+        <div class="region-card anim"><h4>東北</h4><div class="region-links"><a href="10.html">青森</a><a href="11.html">岩手</a><a href="12.html">秋田</a><a href="13.html">宮城</a><a href="14.html">山形</a><a href="15.html">福島</a></div></div>
+        <div class="region-card anim"><h4>関東</h4><div class="region-links"><a href="20.html">東京</a><a href="21.html">神奈川</a><a href="22.html">埼玉</a><a href="23.html">千葉</a><a href="24.html">茨城</a><a href="25.html">栃木</a><a href="26.html">群馬</a></div></div>
+        <div class="region-card anim"><h4>信越・北陸</h4><div class="region-links"><a href="30.html">長野</a><a href="31.html">新潟</a><a href="32.html">富山</a><a href="33.html">石川</a><a href="34.html">福井</a></div></div>
+        <div class="region-card anim"><h4>東海</h4><div class="region-links"><a href="40.html">山梨</a><a href="41.html">岐阜</a><a href="42.html">静岡</a><a href="43.html">愛知</a><a href="44.html">三重</a></div></div>
+        <div class="region-card anim"><h4>近畿</h4><div class="region-links"><a href="50.html">大阪</a><a href="51.html">兵庫</a><a href="52.html">京都</a><a href="53.html">滋賀</a><a href="54.html">奈良</a><a href="55.html">和歌山</a></div></div>
+        <div class="region-card anim"><h4>中国</h4><div class="region-links"><a href="60.html">鳥取</a><a href="61.html">島根</a><a href="62.html">岡山</a><a href="63.html">広島</a><a href="64.html">山口</a></div></div>
+        <div class="region-card anim"><h4>四国</h4><div class="region-links"><a href="70.html">徳島</a><a href="71.html">香川</a><a href="72.html">愛媛</a><a href="73.html">高知</a></div></div>
+        <div class="region-card anim"><h4>九州</h4><div class="region-links"><a href="80.html">福岡</a><a href="81.html">長崎</a><a href="82.html">熊本</a><a href="83.html">大分</a><a href="84.html">宮崎</a><a href="85.html">鹿児島</a><a href="86.html">佐賀</a></div></div>
+        <div class="region-card anim"><h4>沖縄</h4><div class="region-links"><a href="90.html">沖縄</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="events" id="events">
+    <div class="container">
+      <p class="section-label">BEER FESTIVAL</p>
+      <h2 class="section-title">全国クラフトビールイベント</h2>
+      <p class="section-desc">毎年全国各地で開催される主なクラフトビールイベントをご紹介<br>開催日程・詳細は各イベントの公式サイトをご確認ください</p>
+      <div class="section-divider"></div>
+      <div class="events-tabs">
+        <button class="events-tab active" onclick="switchRegion('all',this)">すべて</button>
+        <button class="events-tab" onclick="switchRegion('kanto',this)">関東</button>
+        <button class="events-tab" onclick="switchRegion('kansai',this)">関西</button>
+        <button class="events-tab" onclick="switchRegion('other',this)">その他</button>
+      </div>
+
+      <div class="events-list year-section active" data-year="all">
+        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">春</div><div class="day">5-6月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>ビアフェス東京</h5><p>恵比寿ガーデンプレイス ザ・ガーデンホール</p></div></div>
+        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">春</div><div class="day">4-5月</div></div><div class="event-info"><span class="event-badge">埼玉</span><h5>けやきひろば春のビール祭り</h5><p>さいたま新都心 けやきひろば</p></div></div>
+        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>CRAFT BEER LIVE</h5><p>大阪・難波 港町リバープレイス</p></div></div>
+        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">春</div><div class="day">4月</div></div><div class="event-info"><span class="event-badge">京都</span><h5>地ビール祭京都</h5><p>京都三条 みやこめっせ周辺</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">新潟</span><h5>新潟クラフトビールの陣</h5><p>新潟市 万代シテイ周辺</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">春</div><div class="day">5月</div></div><div class="event-info"><span class="event-badge">鳥取</span><h5>地ビールフェス大山</h5><p>桝水高原</p></div></div>
+        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">夏</div><div class="day">6-7月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>ビアフェス大阪</h5><p>マイドームおおさか</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">6-7月</div></div><div class="event-info"><span class="event-badge">名古屋</span><h5>ビアフェス名古屋</h5><p>名古屋国際会議場</p></div></div>
+        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">神奈川</span><h5>ビアフェス横浜</h5><p>横浜港大さん橋ホール</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">秋田</span><h5>クラフトビアフェスティバル in AKITA</h5><p>秋田駅前 アゴラ広場</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">7月</div></div><div class="event-info"><span class="event-badge">愛媛</span><h5>松山BEERフェスタ</h5><p>城山公園 管理広場</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">7-8月</div></div><div class="event-info"><span class="event-badge">岩手</span><h5>全国地ビールフェスティバル in 一関</h5><p>一関文化センター前広場</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">6月</div></div><div class="event-info"><span class="event-badge">秋田</span><h5>東北地ビールフェスティバル in 秋田</h5><p>エリアなかいち にぎわい広場</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">夏</div><div class="day">8月</div></div><div class="event-info"><span class="event-badge">石川</span><h5>クラフトビア金沢</h5><p>金沢市しいのき迎賓館周辺</p></div></div>
+        <div class="event-item anim" data-region="kansai"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">大阪</span><h5>クラフトビアホリデイ</h5><p>JR大阪城公園駅前広場</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">秋</div><div class="day">9-10月</div></div><div class="event-info"><span class="event-badge">福岡</span><h5>九州ビアフェスティバル</h5><p>福岡・熊本・大分ほか九州各地で開催</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">秋</div><div class="day">10月</div></div><div class="event-info"><span class="event-badge">広島</span><h5>おのみちBEERフェスタ</h5><p>尾道本通商店街周辺</p></div></div>
+        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">秋</div><div class="day">9-10月</div></div><div class="event-info"><span class="event-badge">栃木</span><h5>栃木クラフトビアフェスタ</h5><p>宇都宮オリオンスクエア</p></div></div>
+        <div class="event-item anim" data-region="other"><div class="event-date"><div class="month">冬</div><div class="day">2-3月</div></div><div class="event-info"><span class="event-badge">長野</span><h5>SNOW MONKEY BEER LIVE</h5><p>志賀高原総合会館98ホール</p></div></div>
+        <div class="event-item anim" data-region="kanto"><div class="event-date"><div class="month">冬</div><div class="day">1月</div></div><div class="event-info"><span class="event-badge">東京</span><h5>大江戸ビール祭り</h5><p>品川・その他都内各所</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <p class="section-label">GALLERY</p>
+      <h2 class="section-title">ギャラリー</h2>
+      <p class="section-desc">全国のビアフェスやクラフトビールの風景</p>
+      <div class="section-divider"></div>
+      <div class="gallery-grid">
+        <div class="gallery-item anim"><img src="images/gallery-fest.jpg" alt="クラフトビールフェスティバル"><div class="gallery-caption">クラフトビールフェスティバル</div></div>
+        <div class="gallery-item anim"><img src="images/gallery-pour.jpg" alt="クラフトビールを注ぐ"><div class="gallery-caption">至福の一杯</div></div>
+        <div class="gallery-item anim"><img src="images/gallery-flight.jpg" alt="ビールの飲み比べ"><div class="gallery-caption">テイスティングフライト</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Homebrew -->
+  <section class="homebrew" id="homebrew">
+    <div class="container">
+      <div class="homebrew-grid">
+        <div class="homebrew-image anim"><img src="images/homebrew-new.jpg" alt="手作りビール"></div>
+        <div class="homebrew-content anim">
+          <p class="section-label" style="text-align:left; margin-bottom:12px;">HOMEBREW</p>
+          <h3>自分で造る<br>手作りビール</h3>
+          <p>自宅が地ビール醸造所に！密かに人気の自分で造るビールキット。自分だけのオリジナルビールを造ってみませんか？</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beer Meister -->
+  <section class="meister" id="meister">
+    <div class="container">
+      <p class="section-label">BEER TASTER</p>
+      <h2 class="section-title">ビアマイスター</h2>
+      <div class="section-divider"></div>
+      <div class="meister-content anim">
+        <p>ビールの選び方のポイントやおいしいビールのそそぎ方、飲み方などをアドバイスする専門家。世界で70種類以上あるといわれるビールの知識だけでなく、五感を駆使してビールの味や品質を評価します。</p>
+        <p>資格は、日本地ビール協会が呼称認定を行っています。</p>
+        <a href="https://beertaster.org/seminar/application.html" class="contact-link" target="_blank">ビアテイスター認定講習会・認定試験 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Updates -->
+  <section class="updates" id="updates">
+    <div class="container">
+      <p class="section-label">UPDATES</p>
+      <h2 class="section-title">更新情報</h2>
+      <div class="section-divider"></div>
+      <div class="updates-list">
+        <div class="update-item anim"><span class="update-badge badge-new">NEW</span><a href="507.html">大阪　テタールヴァレ</a></div>
+        <div class="update-item anim"><span class="update-badge badge-new">NEW</span><a href="244.html">茨城　鹿嶋パラダイスビール</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="514.html">兵庫　あわじびーる</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="611.html">島根　石見麦酒</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="554.html">和歌山　ボイジャーブルーイング</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="521.html">京都　丹後地ビール</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="551.html">和歌山　ナギサビール</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="501.html">大阪　道頓堀地ビール</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="621.html">岡山　吉備土手下麦酒</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="701.html">徳島　RISE＆WIN BREWING</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="700.html">徳島　Awa新町川ブリュワリー</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="530.html">滋賀　長浜浪漫ビール</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="506.html">大阪　マルカ</a></div>
+        <div class="update-item anim"><span class="update-badge badge-update">更新</span><a href="630.html">広島　海軍さんの麦酒</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beer Knowledge -->
+  <section class="knowledge" id="knowledge">
+    <div class="container">
+      <p class="section-label">LEARN</p>
+      <h2 class="section-title">ビールを学ぶ</h2>
+      <div class="section-divider"></div>
+      <div class="knowledge-grid">
+        <a href="type.html" class="knowledge-card anim">
+          <div class="icon">🍻</div>
+          <h4>ビールの種類</h4>
+          <p>世界中のビールスタイルを知ろう</p>
+        </a>
+        <a href="brew.html" class="knowledge-card anim">
+          <div class="icon">🏭</div>
+          <h4>ビールの造り方</h4>
+          <p>醸造の基本工程を学ぶ</p>
+        </a>
+        <a href="toku-beer.html" class="knowledge-card anim">
+          <div class="icon">🎁</div>
+          <h4>お得にビール</h4>
+          <p>お得にクラフトビールを楽しむ方法</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft Beer Bar -->
+  <div class="bar-info">
+    <div class="container anim">
+      <h3>クラフトビールが飲める店 全国版</h3>
+      <p>全国のクラフトビールが飲めるお店を集めています</p>
+      <a href="https://www.c-beer.net/" target="_blank">全国版を見る →</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><img src="images/logo.png" alt="地ビール大好き" style="height:40px; filter:invert(1) brightness(2);"></h3>
+          <p>日本全国の地ビール（クラフトビール）情報サイト。<br>地域別で地ビールを紹介しています。<br>醸造所様、イベント管理者様からの情報もお待ちしています。</p>
+        </div>
+        <div>
+          <h4>メニュー</h4>
+          <ul class="footer-links">
+            <li><a href="#about">サイトについて</a></li>
+            <li><a href="#region">地域別検索</a></li>
+            <li><a href="#events">イベント情報</a></li>
+            <li><a href="#gallery">ギャラリー</a></li>
+            <li><a href="#homebrew">手作りビール</a></li>
+            <li><a href="#meister">ビアマイスター</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ビールを学ぶ</h4>
+          <ul class="footer-links">
+            <li><a href="type.html">ビールの種類</a></li>
+            <li><a href="brew.html">ビールの造り方</a></li>
+            <li><a href="toku-beer.html">お得にビール</a></li>
+            <li><a href="info.html">ご覧になる前に</a></li>
+            <li><a href="https://www.c-beer.net/" target="_blank">飲めるお店 全国版</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>地域から探す</h4>
+          <ul class="footer-links">
+            <li><a href="00.html">北海道</a></li>
+            <li><a href="#region">東北</a></li>
+            <li><a href="#region">関東</a></li>
+            <li><a href="#region">信越・北陸</a></li>
+            <li><a href="#region">東海</a></li>
+            <li><a href="#region">近畿</a></li>
+            <li><a href="#region">中国・四国</a></li>
+            <li><a href="#region">九州・沖縄</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="qr-section">
+        <img src="images/qr.gif" alt="QRコード">
+        <p>https://beer.daisuki8.com/</p>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2012-2025 クラフトビール / CRAFT BEER All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+
+    // Region tab switching
+    function switchRegion(region, btn) {
+      document.querySelectorAll('.events-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const items = document.querySelectorAll('.event-item');
+      items.forEach(item => {
+        if (region === 'all' || item.dataset.region === region) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Header shadow on scroll
+    window.addEventListener('scroll', () => {
+      const h = document.querySelector('.header');
+      h.style.boxShadow = window.scrollY > 50
+        ? '0 4px 30px rgba(0,0,0,0.1)'
+        : '0 2px 20px rgba(0,0,0,0.06)';
+    });
+  </script>
+
+</body>
+</html>
